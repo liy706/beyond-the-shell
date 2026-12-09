@@ -1,0 +1,235 @@
+.meadow-walk {
+  position: relative;
+  height: calc(100svh + var(--meadow-count, 9) * 72svh + 48svh);
+  --meadow-paper: #fcf6e9f5;
+  --meadow-card-top: #fffaedb2;
+  --meadow-card-bottom: #f7f1dfa1;
+  --meadow-card-edge: #fff8e9ad;
+  --meadow-ink: #292a1e;
+  --meadow-muted: #3b362b;
+  --meadow-rule: #5a5c4234;
+}
+.meadow-walk[hidden], .meadow-walk [hidden] { display: none; }
+[data-theme="dark"] .meadow-walk {
+  --meadow-paper: #252820f3;
+  --meadow-card-top: #2e3228c4;
+  --meadow-card-bottom: #24281eae;
+  --meadow-card-edge: #e8debc54;
+  --meadow-ink: #fcf0d9;
+  --meadow-muted: #e9ddc6;
+  --meadow-rule: #d8cba642;
+}
+.meadow-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  background: #cfdfdd;
+  color: var(--meadow-ink);
+}
+[data-theme="dark"] .meadow-stage { background: #ccdcdd; }
+.meadow-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.meadow-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.meadow-stage::before {
+  position: absolute;
+  z-index: 0;
+  inset: 51% 0 0;
+  content: '';
+  background: linear-gradient(180deg, transparent, #2830230a 44%, #28302343 100%);
+  pointer-events: none;
+}
+.meadow-walk[data-stop]:not([data-stop=""]) .meadow-stage::before {
+  background: linear-gradient(180deg, transparent 35%, #28302333 100%);
+}
+.meadow-sound, .meadow-exit a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  padding: 0 15px;
+  border: 1px solid var(--meadow-rule);
+  border-radius: 2px;
+  background: var(--meadow-paper);
+  color: var(--meadow-ink);
+  font: 600 13px/1.2 var(--sans, system-ui);
+  text-decoration: none;
+  box-shadow: 0 2px 7px #25221b17;
+}
+.meadow-sound {
+  position: absolute;
+  left: max(clamp(12px, 2.75vw, 38px), env(safe-area-inset-left));
+  top: max(clamp(12px, 2.75vw, 38px), env(safe-area-inset-top));
+  width: 44px;
+  padding: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.meadow-sound:hover { filter: brightness(1.08); }
+.meadow-sound:not([aria-pressed="true"]) .sound-on,
+.meadow-sound[aria-pressed="true"] .sound-off { display: none; }
+.meadow-exit a:hover { text-decoration: underline; }
+.meadow-landing button { cursor: pointer; }
+.meadow-landing {
+  position: absolute;
+  left: 50%;
+  bottom: max(17%, 76px);
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 28px);
+  text-align: center;
+  animation: meadow-arrive 0.45s ease-out both;
+}
+.meadow-landing h2 {
+  margin: 0 0 18px;
+  color: #fff7e3;
+  font: 400 clamp(49px, 7vw, 126px)/0.98 var(--serif);
+  letter-spacing: -0.052em;
+  text-shadow: 0 2px 22px #282514b0, 0 1px 5px #28251485;
+}
+.meadow-actions { display: flex; justify-content: center; }
+.meadow-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #fff7e580;
+  border-radius: 2px;
+  color: #fff7e5;
+  background: #22271c85;
+  font: 600 14px/1.2 var(--sans, system-ui);
+}
+.meadow-actions button:hover { text-decoration: underline; }
+.meadow-actions span { margin-inline-start: 8px; }
+.meadow-exhibits {
+  position: absolute;
+  bottom: max(40px, 7%);
+  right: clamp(16px, 5vw, 94px);
+  width: min(320px, 34vw);
+}
+.meadow-walk[data-side="right"] .meadow-exhibits {
+  right: auto;
+  left: clamp(16px, 5vw, 94px);
+}
+.meadow-exhibit {
+  padding: clamp(16px, 2vw, 27px);
+  border: 1px solid var(--meadow-card-edge);
+  border-radius: 6px;
+  background: linear-gradient(150deg, var(--meadow-card-top), var(--meadow-card-bottom));
+  backdrop-filter: blur(10px) saturate(.82);
+  box-shadow: 0 2px 7px #22221515, 0 15px 34px #2222152b;
+  animation: meadow-arrive 0.24s ease-out both;
+}
+.meadow-exhibit h2 {
+  margin: 0 0 10px;
+  font: 400 clamp(25px, 2.7vw, 42px)/1.02 var(--serif);
+  letter-spacing: -0.035em;
+}
+.meadow-exhibit ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.meadow-exhibit li + li { border-block-start: 1px solid var(--meadow-rule); }
+.meadow-exhibit li button {
+  display: grid;
+  grid-template-columns: 19px 1fr;
+  gap: 11px;
+  align-items: center;
+  min-height: 44px;
+  width: 100%;
+  padding: 5px 0;
+  text-align: left;
+  cursor: pointer;
+  color: var(--meadow-ink);
+  background: none;
+  border: 0;
+}
+.meadow-exhibit li button:hover strong,
+.meadow-exhibit li button:focus-visible strong { text-decoration: underline; }
+.meadow-exhibit i {
+  display: inline-block;
+  width: 15px;
+  height: 19px;
+  border: 1px solid #584e376a;
+  border-radius: 54% 54% 48% 48% / 63% 63% 40% 40%;
+  background: var(--shell-color);
+}
+.meadow-exhibit i.has-mottling {
+  background: radial-gradient(circle at 29% 43%, #67503d 1px, transparent 1.8px),
+    radial-gradient(circle at 67% 65%, #705640 1px, transparent 2px),
+    radial-gradient(circle at 59% 23%, #67503d .8px, transparent 1.6px), var(--shell-color);
+}
+.meadow-exhibit li strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 670;
+}
+.meadow-exhibit li small, .meadow-exhibit p {
+  display: block;
+  margin: 1px 0 0;
+  font-size: 12px;
+  color: var(--meadow-muted);
+}
+.meadow-exhibit p {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid var(--meadow-rule);
+}
+.meadow-exit {
+  position: absolute;
+  inset: auto 14px max(100px, 15%) 14px;
+  text-align: center;
+  animation: meadow-arrive 0.3s ease-out both;
+}
+@keyframes meadow-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 640px) {
+  .meadow-landing { bottom: max(22%, 76px); }
+  .meadow-actions button { padding-inline: 11px; font-size: 13px; }
+  .meadow-exhibits,
+  .meadow-walk[data-side="right"] .meadow-exhibits {
+    left: 12px;
+    right: 12px;
+    bottom: max(20px, env(safe-area-inset-bottom) + 16px);
+    width: auto;
+  }
+  .meadow-exhibit { padding: 12px 16px; }
+  .meadow-exhibit h2 { font-size: 28px; margin-bottom: 4px; }
+  .meadow-exhibit ul:has(li:nth-child(2)) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .meadow-exhibit li + li {
+    padding-inline-start: 9px;
+    border-block-start: 0;
+    border-inline-start: 1px solid var(--meadow-rule);
+  }
+  .meadow-exhibit li button { min-height: 44px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .meadow-exhibits,
+  .meadow-walk[data-side="right"] .meadow-exhibits {
+    width: min(228px, 38vw);
+    bottom: max(20px, env(safe-area-inset-bottom) + 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meadow-landing, .meadow-exhibit, .meadow-exit { animation: none; }
+}
+@media print {
+  .meadow-walk { display: none; }
+}

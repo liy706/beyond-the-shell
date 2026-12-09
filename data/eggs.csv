@@ -1,0 +1,15 @@
+id,name,bird,classification,colors,pattern,length_mm,width_mm,weight_g,measurement_status,source_url,accessed_date
+leghorn,White Leghorn,Chicken,Breed,White,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+plymouth,Plymouth Rock,Chicken,Breed,Brown,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+rhode,Rhode Island Red,Chicken,Breed,Brown,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+marans,Marans,Chicken,Breed,Brown,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+orpington,Orpington,Chicken,Breed,Brown,Not recorded,,,,No individual specimen measured,https://livestockconservancy.org/about-us/conservation-successes/orpington-chicken/,2026-12-01
+araucana,Araucana,Chicken,Breed,Blue,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+ameraucana,Ameraucana,Chicken,Breed,Blue,Not recorded,,,,No individual specimen measured,https://www.ameraucanabreedersclub.org/standard.html,2026-12-01
+easter,Easter Egger,Chicken,Cross,Blue; Green; Pink,Not recorded,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/,2026-12-01
+runner,Indian Runner,Duck,Breed,White; Blue; Green,Not recorded,,,,No individual specimen measured,https://livestockconservancy.org/runner-duck/,2026-12-01
+cayuga,Cayuga,Duck,Breed,Dark; White; Blue; Green,Not recorded,,,,No individual specimen measured,https://livestockconservancy.org/cayuga-duck/,2026-12-01
+quail,Japanese quail,Quail,Species,Brown,Mottled,,,,No individual specimen measured,https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/,2026-12-01
+goose,Chinese goose,Goose,Breed,White,Not recorded,,,,No individual specimen measured,https://livestockconservancy.org/chinese-goose/,2026-12-01
+budgerigar,Budgerigar,Parrot,Species,White,Not recorded,,,,Published sample mean recorded separately,https://australian.museum/learn/animals/birds/budgerigar/,2026-12-07
+myna,Crested myna,Myna,Species,Blue / Green,Not recorded,,,,Published sample mean recorded separately,https://j-avianres.com/cn/article/pdf/preview/10.1016/j.avrs.2023.100111.pdf#page=3,2026-12-07

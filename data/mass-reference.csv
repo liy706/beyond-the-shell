@@ -1,0 +1,7 @@
+bird,min,max,unit,source_url,kind,mean,label,study_period
+Quail,10,12,g,https://ucanr.edu/site/small-acreage-landowners/poultry,group_range,,,
+Chicken,50,60,g,https://ucanr.edu/site/small-acreage-landowners/poultry,group_range,,,
+Duck,70,80,g,https://ucanr.edu/site/small-acreage-landowners/poultry,group_range,,,
+Goose,140,150,g,https://ucanr.edu/site/small-acreage-landowners/poultry,group_range,,,
+Parrot,,,g,https://j-avianres.com/cn/article/pdf/preview/10.1016/j.avrs.2023.100111.pdf#page=3,study_mean,2.08,Budgerigar,Hainan fieldwork 2018–2022. The egg-size experiment used Budgerigar eggs in 2022.
+Myna,,,g,https://j-avianres.com/cn/article/pdf/preview/10.1016/j.avrs.2023.100111.pdf#page=3,study_mean,7.14,Crested myna,Hainan fieldwork 2018–2022. The egg-size experiment used Budgerigar eggs in 2022.

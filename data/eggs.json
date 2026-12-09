@@ -1,0 +1,401 @@
+{
+  "title": "Beyond the Shell",
+  "edition": "December 7, 2026 · final design",
+  "research_period": "November–December 2026",
+  "sources": {
+    "chicken": {
+      "title": "Raising chickens for egg production",
+      "publisher": "Poultry Extension · University of Kentucky",
+      "url": "https://poultry.extension.org/articles/poultry-management/raising-chickens-for-egg-production/"
+    },
+    "quail": {
+      "title": "Raising Japanese quail in small and backyard flocks",
+      "publisher": "Poultry Extension",
+      "url": "https://poultry.extension.org/articles/poultry-management/raising-japanese-quail-in-small-and-backyard-flocks/"
+    },
+    "runner": {
+      "title": "Runner or Indian Runner duck",
+      "publisher": "The Livestock Conservancy",
+      "url": "https://livestockconservancy.org/runner-duck/"
+    },
+    "cayuga": {
+      "title": "Cayuga duck",
+      "publisher": "The Livestock Conservancy",
+      "url": "https://livestockconservancy.org/cayuga-duck/"
+    },
+    "goose": {
+      "title": "Chinese goose",
+      "publisher": "The Livestock Conservancy",
+      "url": "https://livestockconservancy.org/chinese-goose/"
+    },
+    "orpington": {
+      "title": "Orpington chicken",
+      "publisher": "The Livestock Conservancy",
+      "url": "https://livestockconservancy.org/about-us/conservation-successes/orpington-chicken/"
+    },
+    "ameraucana": {
+      "title": "Ameraucana breed standard",
+      "publisher": "Ameraucana Breeders Club",
+      "url": "https://www.ameraucanabreedersclub.org/standard.html"
+    },
+    "mass": {
+      "title": "Poultry · comparative reference table",
+      "publisher": "University of California Agriculture and Natural Resources",
+      "url": "https://ucanr.edu/site/small-acreage-landowners/poultry"
+    },
+    "color": {
+      "title": "Frequently asked questions about the egg",
+      "publisher": "University of Florida IFAS Extension · 2025",
+      "url": "https://blogs.ifas.ufl.edu/osceolaco/2025/03/27/frequently-asked-questions-about-the-egg/"
+    },
+    "bird_study": {
+      "title": "Egg recognition and nestling discrimination in the Crested Myna: Size matters",
+      "publisher": "Liu et al. · Avian Research 14 (2023), 100111 · Table 1",
+      "url": "https://j-avianres.com/cn/article/pdf/preview/10.1016/j.avrs.2023.100111.pdf#page=3",
+      "study_period": "Hainan fieldwork 2018–2022. The egg-size experiment used Budgerigar eggs in 2022."
+    },
+    "budgerigar_museum": {
+      "title": "Budgerigar",
+      "publisher": "Australian Museum",
+      "url": "https://australian.museum/learn/animals/birds/budgerigar/"
+    }
+  },
+  "eggs": [
+    {
+      "id": "leghorn",
+      "name": "White Leghorn",
+      "bird": "Chicken",
+      "colors": [
+        "White"
+      ],
+      "hex": "#eee9dd",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "A familiar white shell. The White Leghorn is one of the breeds used in commercial egg production.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "plymouth",
+      "name": "Plymouth Rock",
+      "bird": "Chicken",
+      "colors": [
+        "Brown"
+      ],
+      "hex": "#c99a72",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "A light brown shell from a dual-purpose chicken breed.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "rhode",
+      "name": "Rhode Island Red",
+      "bird": "Chicken",
+      "colors": [
+        "Brown"
+      ],
+      "hex": "#bc875e",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "Another light brown egg in the chicken family. Similar shell colors can belong to different breeds.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "marans",
+      "name": "Marans",
+      "bird": "Chicken",
+      "colors": [
+        "Brown"
+      ],
+      "hex": "#75442f",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "A deep brown shell described as chocolate-colored in the extension reference.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "orpington",
+      "name": "Orpington",
+      "bird": "Chicken",
+      "colors": [
+        "Brown"
+      ],
+      "hex": "#c3a080",
+      "pattern": "Not recorded",
+      "source_id": "orpington",
+      "description": "This breed produces brown eggs, with a reported range from light to dark brown.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "araucana",
+      "name": "Araucana",
+      "bird": "Chicken",
+      "colors": [
+        "Blue"
+      ],
+      "hex": "#b6d1ce",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "A light blue shell. The extension reference identifies the Araucana as a South American breed.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "ameraucana",
+      "name": "Ameraucana",
+      "bird": "Chicken",
+      "colors": [
+        "Blue"
+      ],
+      "hex": "#9dbfc7",
+      "pattern": "Not recorded",
+      "source_id": "ameraucana",
+      "description": "The breed standard specifies blue eggshell coloration. This atlas follows the breed club standard.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "easter",
+      "name": "Easter Egger",
+      "bird": "Chicken",
+      "colors": [
+        "Blue",
+        "Green",
+        "Pink"
+      ],
+      "hex": "#b3c2a1",
+      "pattern": "Not recorded",
+      "source_id": "chicken",
+      "description": "A cross rather than a single standardized breed. Reported shell colors include blue, green and pink.",
+      "classification": "Cross",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "runner",
+      "name": "Indian Runner",
+      "bird": "Duck",
+      "colors": [
+        "White",
+        "Blue",
+        "Green"
+      ],
+      "hex": "#d0ded0",
+      "pattern": "Not recorded",
+      "source_id": "runner",
+      "description": "White and blue-green eggs are documented for this duck breed.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "cayuga",
+      "name": "Cayuga",
+      "bird": "Duck",
+      "colors": [
+        "Dark",
+        "White",
+        "Blue",
+        "Green"
+      ],
+      "hex": "#626a63",
+      "pattern": "Not recorded",
+      "source_id": "cayuga",
+      "description": "Shell color can change through the laying season, from black to gray or greenish-blue and eventually white.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "quail",
+      "name": "Japanese quail",
+      "bird": "Quail",
+      "colors": [
+        "Brown"
+      ],
+      "hex": "#d9c6a1",
+      "pattern": "Mottled",
+      "source_id": "quail",
+      "description": "Mottled brown markings vary with the individual hen. The illustrated spots show the pattern category, not a photographed specimen.",
+      "classification": "Species",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "goose",
+      "name": "Chinese goose",
+      "bird": "Goose",
+      "colors": [
+        "White"
+      ],
+      "hex": "#f0ede3",
+      "pattern": "Not recorded",
+      "source_id": "goose",
+      "description": "A white-shelled egg from a domestic goose breed. Its color can resemble a chicken egg even when their reference mass ranges differ.",
+      "classification": "Breed",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "No individual specimen measured",
+      "evidence_type": "Published reference",
+      "accessed_date": "2026-12-01",
+      "illustration_note": "3D schematic shell; illustrative color. Equal size or group-mass-based relative volume; not a measured specimen."
+    },
+    {
+      "id": "budgerigar",
+      "name": "Budgerigar",
+      "bird": "Parrot",
+      "colors": [
+        "White"
+      ],
+      "hex": "#f6f1e5",
+      "source_id": "budgerigar_museum",
+      "description": "A small, rounded white egg. Liu et al. reported a sample mean of 2.08 g.",
+      "pattern": "Not recorded",
+      "classification": "Species",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "Published sample mean recorded separately",
+      "evidence_type": "Published description and study mean",
+      "accessed_date": "2026-12-07",
+      "illustration_note": "Schematic 3D shell with representative color; relative volume uses a published study mean."
+    },
+    {
+      "id": "myna",
+      "name": "Crested myna",
+      "bird": "Myna",
+      "colors": [
+        "Blue",
+        "Green"
+      ],
+      "hex": "#82bcbc",
+      "source_id": "bird_study",
+      "description": "A blue-green egg. Liu et al. reported a sample mean of 7.14 g.",
+      "pattern": "Not recorded",
+      "classification": "Species",
+      "length_mm": null,
+      "width_mm": null,
+      "weight_g": null,
+      "measurement_status": "Published sample mean recorded separately",
+      "evidence_type": "Published description and study mean",
+      "accessed_date": "2026-12-07",
+      "illustration_note": "Schematic 3D shell with representative color; relative volume uses a published study mean."
+    }
+  ],
+  "mass_reference": [
+    {
+      "bird": "Quail",
+      "min": 10,
+      "max": 12
+    },
+    {
+      "bird": "Chicken",
+      "min": 50,
+      "max": 60
+    },
+    {
+      "bird": "Duck",
+      "min": 70,
+      "max": 80
+    },
+    {
+      "bird": "Goose",
+      "min": 140,
+      "max": 150
+    },
+    {
+      "bird": "Parrot",
+      "mean": 2.08,
+      "kind": "study_mean",
+      "label": "Budgerigar",
+      "source_id": "bird_study"
+    },
+    {
+      "bird": "Myna",
+      "mean": 7.14,
+      "kind": "study_mean",
+      "label": "Crested myna",
+      "source_id": "bird_study"
+    }
+  ],
+  "mass_note": "UC ANR supplies published egg-mass ranges for chickens, ducks, quail and geese. Liu et al. (2023, Table 1) supplies sample means for Budgerigar and Crested myna. The compilation period is November–December 2026; the Liu et al. field study ran 2018–2022 and the egg-size experiment occurred in 2022.",
+  "reviewed_date": "2026-12-07",
+  "size_encoding": {
+    "mode": "Mass-based relative volume",
+    "source_ids": [
+      "mass",
+      "bird_study"
+    ],
+    "value": "Published range midpoint or species study sample mean, in grams per egg",
+    "linear_scale": "cbrt(reference_mass_g / 55)",
+    "assumptions": "Comparable density and one shared model shape. Model height and width are illustrative."
+  }
+}

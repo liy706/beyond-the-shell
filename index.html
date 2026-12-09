@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond the Shell — An Egg Atlas</title>
+<meta name="description" content="An interactive visual atlas of fourteen egg varieties. Explore shell colors, markings and reference egg mass across six bird groups. A data visualization by Nora Li.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="theme.js?v=20261207-classic"></script>
+<script data-opening>
+(() => {
+  let meter, percentage;
+  const progress = {
+    preparationShare: 0.15,
+    report(fraction) {
+      meter ??= document.getElementById('opening-progress');
+      if (!meter) return;
+      percentage ??= document.getElementById('opening-percent');
+      const value = String(Math.floor(100 * fraction));
+      if (percentage.textContent !== value) {
+        percentage.textContent = value;
+        meter.setAttribute('aria-valuenow', value);
+      }
+    },
+    stopPreparation() {},
+  };
+  window.eggOpeningProgress = progress;
+  const directLink = location.hash && !['#top', '#meadow'].includes(location.hash);
+  if (directLink || !window.WebGL2RenderingContext || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const root = document.documentElement;
+  root.classList.add('opening-pending');
+  const preparationEvents = new AbortController();
+  let loadedScripts = 0;
+  function reportPreparation() {
+    const scripts = document.querySelectorAll('script[src][defer]').length;
+    const ready = loadedScripts / Math.max(1, scripts);
+    progress.report(ready * progress.preparationShare * 0.8);
+  }
+  document.addEventListener('load', event => {
+    if (!event.target.matches?.('script[src][defer]')) return;
+    loadedScripts += 1;
+    reportPreparation();
+  }, {capture: true, signal: preparationEvents.signal});
+  const loadingClock = setInterval(reportPreparation, 100);
+  function revealPage() {
+    progress.stopPreparation();
+    root.classList.remove('opening-pending');
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') revealPage();
+  }, {signal: preparationEvents.signal});
+  document.addEventListener('click', event => {
+    if (event.target.closest?.('#skip-opening')) revealPage();
+  }, {signal: preparationEvents.signal});
+  const watchdog = setTimeout(revealPage, 5500);
+  progress.stopPreparation = () => {
+    clearInterval(loadingClock);
+    clearTimeout(watchdog);
+    preparationEvents.abort();
+  };
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=compare-contact-shadow">
+<link rel="stylesheet" href="theme.css?v=compare-contact-shadow">
+<link rel="stylesheet" href="meadow.css?v=meadow-entry-dark">
+<script src="vendor/d3.min.js" defer></script><script src="vendor/three.min.js" defer></script><script src="studio-light.js" defer></script><script src="egg3d.js?v=compare-contact-shadow" defer></script><script src="birds.js" defer></script><script src="photo-data.js" defer></script><script src="data.js?v=20261207-opening" defer></script><script src="breed-chart.js?v=fine-bird-lines" defer></script>
+<script src="meadow-surface-data.js?v=materials" defer></script><script src="meadow-surface-loader.js?v=20261208-entrance" defer></script><script src="meadow-audio.js?v=20261208-entrance" defer></script>
+<script src="meadow-model-data.js?v=20261208-entrance" defer></script><script src="meadow-entrance.js?v=materials" defer></script>
+<script src="meadow-foliage.js" defer></script><script src="meadow-landscape.js?v=materials" defer></script><script src="meadow-water.js?v=materials" defer></script><script src="meadow-habitats.js?v=materials" defer></script><script src="meadow-birds.js?v=20261207-meadow-detail" defer></script><script src="meadow-bird-mesh.js?v=soft-down" defer></script><script src="meadow-walk.js?v=meadow-scroll" defer></script><script src="app.js?v=contact-shadow" defer></script>
+</head>
+<body>
+<div id="opening">
+  <div id="opening-stage" aria-hidden="true"></div>
+  <div class="opening-readout">
+    <p class="opening-title" aria-hidden="true">Beyond the <em>Shell.</em></p>
+    <div id="opening-progress" role="progressbar" aria-label="Opening progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <span id="opening-percent" aria-hidden="true">0</span><span class="opening-percent-unit" aria-hidden="true">%</span>
+    </div>
+  </div>
+  <button id="skip-opening" type="button">Skip opening <span aria-hidden="true">→</span></button>
+  <span class="sr-only" role="status">Opening the egg atlas. Press Escape to skip the animation.</span>
+</div>
+<a class="skip-link" href="#atlas">Skip to the egg atlas</a>
+<header class="site-header"><a class="brand" href="#top" aria-label="Beyond the Shell home"><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M15 2C8 2 2 17 2 26a13 13 0 0026 0C28 17 22 2 15 2Z"/></svg><span>Beyond the Shell</span></a>
+<button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" hidden><span class="theme-toggle-icon" aria-hidden="true"></span><span class="theme-toggle-label">Dark</span></button>
+<nav aria-label="Main navigation"><a href="#atlas-intro">Atlas</a><a href="#breeds">Birds</a><a href="#compare">Compare</a><a href="#sources">Sources</a></nav></header>
+<main id="top">
+<section id="meadow" class="meadow-walk" aria-label="A walk through the meadow" hidden>
+  <div class="meadow-stage">
+    <div class="meadow-canvas"></div>
+    <button class="meadow-sound" type="button" aria-label="Meadow sound" aria-pressed="false" title="Turn on meadow sound" hidden>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3.5 9h4L12 5v14l-4.5-4h-4z"/>
+        <path class="sound-on" d="M15.6 9a4 4 0 0 1 0 6m2.7-8.3a7 7 0 0 1 0 10.6"/>
+        <path class="sound-off" d="m16 9.5 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <div class="meadow-landing">
+      <h2>The meadow</h2>
+      <div class="meadow-actions">
+        <button type="button" data-walk="start">Explore the meadow <span aria-hidden="true">↓</span></button>
+      </div>
+    </div>
+    <div class="meadow-exhibits" aria-label="Eggs at this stop"></div>
+    <div class="meadow-exit" hidden><a href="#atlas-intro">Explore the egg atlas <span aria-hidden="true">↘</span></a></div>
+  </div>
+</section>
+<section id="atlas-intro" class="intro wrap" aria-labelledby="page-title">
+<h1 id="page-title">Beyond the <em>Shell.</em></h1>
+</section>
+<section id="atlas" class="atlas-section wrap" aria-label="Egg atlas" tabindex="-1">
+<div class="atlas-view">
+<div class="filters" aria-label="Filter the atlas">
+<div id="bird-filters" class="bird-filters" role="group" aria-label="Bird group"></div>
+<div class="filter-select"><label class="sr-only" for="color-filter">Shell color</label><select id="color-filter"><option value="All">Shell color</option><option>White</option><option>Brown</option><option>Blue</option><option>Green</option><option>Pink</option><option value="Dark">Black / gray</option></select></div>
+<div class="filter-select"><label class="sr-only" for="pattern-filter">Markings</label><select id="pattern-filter"><option value="All">Markings</option><option value="Mottled">Mottled</option><option value="Not recorded">Not recorded</option></select></div>
+<button id="reset" class="text-button" hidden>Reset</button>
+</div>
+<div class="atlas-layout">
+<div class="atlas-main">
+<div class="scale-toolbar"><div class="scale-control"><span id="equal-label">Equal size</span><button type="button" id="scale-toggle" role="switch" aria-checked="false" aria-label="Scale eggs by mass"><span></span></button><span id="relative-label">By mass</span></div><button type="button" id="replay-animation" class="text-button" aria-label="Replay entrance">Replay</button></div>
+<div class="atlas-stage"><div id="egg-canvas" aria-hidden="true"></div><svg id="egg-ring" viewBox="0 0 900 710" role="group" aria-label="Interactive egg atlas. Tab to an egg; Enter to select."></svg><div id="ring-count" class="ring-center" aria-hidden="true" hidden></div><div id="empty-state" hidden><h3>No matching eggs</h3><button id="empty-reset">Reset</button></div></div>
+</div>
+</div>
+</div>
+<p class="atlas-description">Explore the shell colors, markings, and reference weights of 14 egg varieties across six bird groups. References from Poultry Extension and UC ANR were compiled in November–December 2026. The weight chart combines four group ranges with two study means from Liu et al. (2023), based on 2018–2022 fieldwork.</p>
+<p id="result-count" class="sr-only" aria-live="polite">14 eggs</p>
+</section>
+<section id="breeds" class="breeds-section wrap" aria-labelledby="breeds-title"><div class="section-top"><h2 id="breeds-title">Bird groups</h2></div><div id="bird-portraits" class="bird-portraits" aria-label="Bird illustrations"></div><div class="breed-layout"><div class="breed-graphic"><svg id="breed-chart" viewBox="0 0 940 660" role="group" aria-label="Bird groups and varieties in this collection"></svg><div class="breed-legend"><span><i class="breed-dot"></i>Breed</span><span><i class="cross-dot"></i>Cross</span><span><i class="species-dot"></i>Species</span><span>Marker fill shows shell color</span></div></div></div></section>
+<section id="compare" class="compare-section">
+<div class="wrap">
+  <div class="section-top compare-heading"><h2>Compare eggs</h2><button class="text-button" data-pair="budgerigar,goose">Smallest & largest</button></div>
+  <div class="compare-layout">
+    <figure class="compare-studio" aria-label="Two eggs on the same scale">
+      <div class="studio-choices">
+        <label class="studio-choice"><i class="a-key" aria-hidden="true"></i><span class="sr-only">Egg A</span><select id="compare-a"></select></label>
+        <label class="studio-choice"><i class="b-key" aria-hidden="true"></i><span class="sr-only">Egg B</span><select id="compare-b"></select></label>
+      </div>
+      <div class="compare-objects">
+        <div id="compare-canvas" aria-hidden="true"></div>
+        <div class="studio-slot"><div class="studio-fallback" id="compare-fallback-a"></div><button id="rotate-a" class="rotate-egg" type="button" hidden></button></div>
+        <div class="studio-slot"><div class="studio-fallback" id="compare-fallback-b"></div><button id="rotate-b" class="rotate-egg" type="button" hidden></button></div>
+      </div>
+      <div class="studio-readings"><div id="compare-card-a"></div><div id="compare-card-b"></div></div>
+      <figcaption id="studio-controls" hidden><span>Drag to rotate</span><button type="button" class="text-button" id="reset-comparison-view">Reset view</button></figcaption>
+    </figure>
+<div class="mass-panel"><div class="mass-title"><h3>Egg mass</h3><span>g per egg</span></div><div id="mass-chart"></div><div class="comparison-legend"><span><i class="a-key"></i>Egg A</span><span><i class="b-key"></i>Egg B</span><span><i class="shared-key"></i>Same group</span></div><p class="mass-key">Dot: study mean &nbsp;·&nbsp; Line: group range</p><div class="mass-sources"><a href="https://ucanr.edu/site/small-acreage-landowners/poultry" target="_blank" rel="noopener">UC ANR</a><a href="https://doi.org/10.1016/j.avrs.2023.100111" target="_blank" rel="noopener">Liu et al., 2023</a></div><div id="compare-insight" class="compare-insight" aria-live="polite"></div></div>
+  </div>
+</div>
+</section>
+<section id="sources" class="sources-section wrap"><div class="source-intro"><h2>Data & sources</h2><p>Published egg references collected in November–December 2026.</p><a class="download-button" href="data/eggs.json" download="beyond-the-shell-data.json">Download JSON</a><a class="download-button" href="data/eggs.csv" download="beyond-the-shell-eggs.csv">Egg CSV</a><a class="download-button" href="data/mass-reference.csv" download="beyond-the-shell-mass.csv">Mass CSV</a></div><div class="method"><details><summary>Scope, scale & method</summary><div><p>Each entry represents a documented breed, cross or species. The mass chart combines four published bird-group ranges with two species-level study means. Liu et al. studied crested mynas in Hainan from 2018 to 2022 and used budgerigar eggs in the 2022 comparison.</p><p>Entries with several documented shell colors can match multiple filters. The models use representative colors and schematic textures.</p><p><strong>How size works:</strong> in relative mode, model volume follows the midpoint of a published group range or the reported study mean. Linear scale is the cube root of that mass ratio. This assumes comparable density and one shared shape; it is a mass-based illustration, not measured dimensions or life-size display. Entries in the same group share a size.</p><p><strong>Working hypothesis:</strong> an egg-shaped visual atlas can make differences within and across bird groups easier to notice. This collection explores that idea; it does not test how common each trait is.</p></div></details><details><summary>References</summary><ol id="source-list"></ol></details><details><summary>Meadow materials & sound</summary><div>
+<p>Surface textures from Poly Haven (CC0): <a href="https://polyhaven.com/a/grass_ground">Grass Ground</a>, <a href="https://polyhaven.com/a/grass_path_2">Grass Path 2</a>, <a href="https://polyhaven.com/a/bark_willow_02">Bark Willow 02</a>, <a href="https://polyhaven.com/a/rock_boulder_dry">Rock Boulder Dry</a>, and <a href="https://polyhaven.com/a/wood_planks">Wood Planks</a>. The maps were resized for the web and the color maps were gently lightened.</p>
+<p>The entrance rocks and vegetation were modeled in Blender. The entrance uses <a href="https://polyhaven.com/a/mossy_rock">Mossy Rock</a> and <a href="https://polyhaven.com/a/forrest_ground_01">Forest Ground 01</a> by Rob Tuytel (Poly Haven, CC0).</p>
+<p>The fourteen meadow birds are original rigged Blender models. The birds forage, look around or settle on their perches as you approach. Reference anatomy and plumage were checked against the <a href="https://livestockconservancy.org/plymouth-rock-chicken/">Livestock Conservancy</a>, <a href="https://australian.museum/learn/animals/birds/budgerigar/">Australian Museum</a> and <a href="https://www.audubon.org/field-guide/bird/crested-myna">Audubon</a>.</p>
+<p>The instrumental loop is original. Bird sounds are short, trimmed and level-adjusted excerpts. The duck station uses a representative mallard call.</p>
+<ul>
+<li>Hen: <a href="https://commons.wikimedia.org/wiki/File:Hens_leaving_coop.ogg">Hens leaving coop</a>, alys, public domain.</li>
+<li>Duck: <a href="https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_-_Mallard_-_XC62258.ogg">Mallard XC62258</a>, Jonathon Jongsma. The excerpt is <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</li>
+<li>Chinese goose: <a href="https://freesound.org/people/TheKingOfGeeks360/sounds/829858/">Female goose honk</a>, TheKingOfGeeks360, CC0.</li>
+<li>Japanese quail: <a href="https://birdsound.org/species/coturnix-japonica.html">XC753225</a>, Oriental Stork, public domain.</li>
+<li>Budgerigar: <a href="https://birdsound.org/species/melopsittacus-undulatus.html">XC707108</a>, Sonothèque ADVL, public domain.</li>
+<li>Crested myna: <a href="https://www.inaturalist.org/observations/244446429">Field recording</a>, Kalvin Chan, CC0.</li>
+</ul>
+</div></details><details><summary>Design process & limitations</summary><div><p>The project began with a circular atlas sketch and a two-egg comparison. The final atlas uses 3D shells for visual comparison, a scale switch to reveal group-level differences, and a range chart for exact quantitative reading. The ring turns as one group before the meadow walk. The nine stops pair habitat-inspired 3D settings with shell color and mass references. Meadow eggs are enlarged so their shells can be seen from the path. The atlas is where model size represents relative mass.</p><p>Studio lighting: <a href="https://polyhaven.com/a/studio_small_03" target="_blank" rel="noopener">Studio Small 03</a> by Greg Zaal (CC0).</p><p>Visual references: <a href="https://furlyo.com/t/shelter-dog-wait-times/" target="_blank" rel="noopener">Furlyo</a> for a scroll-controlled camera, <a href="https://agoosetale.com/" target="_blank" rel="noopener">A Goose Tale</a> for the treatment of trees, ground and bird shapes, <a href="https://searchingforbirds.visualcinnamon.com/" target="_blank" rel="noopener">Searching for Birds</a> for a circular composition, <a href="https://www.dear-data.com/all" target="_blank" rel="noopener">Dear Data</a> for attention to everyday subjects, and <a href="https://ourworldindata.org/food-choice-vs-eating-local" target="_blank" rel="noopener">Our World in Data</a> for explicit comparison scales.</p><p><strong>Limitations:</strong> the collection is curated, with eight chicken entries and fewer entries for other groups. It cannot establish trait prevalence, breed-specific sizes, or a relationship between shell color and mass. Future measured samples would be recorded separately from these published group references.</p></div></details></div></section>
+<aside id="egg-detail" class="specimen-panel" aria-labelledby="specimen-name" hidden>
+  <header class="specimen-header"><div><h2 id="specimen-name"></h2><p id="specimen-mass"></p></div><button id="close-specimen" type="button" aria-label="Close egg profile">×</button></header>
+  <div class="specimen-tabs" role="tablist" aria-label="Photographs">
+    <button id="egg-photo-tab" role="tab" aria-selected="true" aria-controls="specimen-photo" type="button">Egg photo</button>
+    <button id="bird-photo-tab" role="tab" aria-selected="false" aria-controls="specimen-photo" type="button" tabindex="-1">Bird photo</button>
+  </div>
+  <div id="specimen-photo" role="tabpanel" aria-labelledby="egg-photo-tab" tabindex="0"></div>
+  <p id="specimen-traits" class="specimen-traits"></p>
+  <p id="specimen-description" class="specimen-description"></p>
+  <div class="specimen-actions"><button id="add-compare" class="text-button" type="button">Compare</button><a id="specimen-source" target="_blank" rel="noopener">Data source</a></div>
+</aside>
+</main><footer class="site-footer wrap"><span>Beyond the Shell · Nora Li</span><a href="#top">Back to top</a></footer>
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div><div id="announcement" class="sr-only" aria-live="polite"></div><noscript><p class="noscript">Enable JavaScript to explore the interactive atlas, or <a href="data/eggs.csv">download the data</a>.</p></noscript>
+</body></html>
